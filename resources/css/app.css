@@ -1,0 +1,174 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    color-scheme: light;
+
+    --app-canvas: #f4f8f8;
+    --app-surface: #ffffff;
+    --app-ink: #173332;
+    --app-muted: #647d7b;
+    --app-border: #e1ebea;
+    --app-teal: #0f8178;
+    --app-teal-dark: #14534f;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        color: var(--app-ink);
+        background: var(--app-canvas);
+        font-feature-settings: "ss01" on, "cv11" on;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+        color: #ffffff;
+        background: #159b90;
+    }
+}
+
+@layer components {
+    .animate-fade-in {
+        animation: fadeIn 0.5s ease-out both;
+    }
+
+    .animate-slide-up {
+        animation: slideUp 0.4s ease-out both;
+    }
+
+    .glass-effect {
+        @apply bg-white/85 backdrop-blur-md border border-white/70 shadow-sm;
+    }
+}
+
+/* Background */
+main {
+    background-color: var(--app-canvas);
+    background-image: radial-gradient(
+        circle at 1px 1px,
+        rgba(15, 129, 120, 0.035) 1px,
+        transparent 0
+    );
+    background-size: 22px 22px;
+}
+
+/* Header */
+header {
+    border-color: var(--app-border);
+}
+
+/* Dashboard Cards */
+main .bg-white.rounded-2xl,
+main .bg-white.rounded-xl,
+main .bg-white.rounded-lg {
+    border-color: var(--app-border);
+    box-shadow:
+        0 1px 2px rgba(20, 70, 67, 0.035),
+        0 10px 28px rgba(20, 70, 67, 0.035);
+}
+
+/* Tables */
+main table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+main table thead th {
+    color: #496260;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+}
+
+main table tbody tr {
+    transition: background-color 160ms ease;
+}
+
+main table tbody tr:last-child td {
+    border-bottom-width: 0;
+}
+
+/* Form Inputs */
+input,
+select,
+textarea {
+    transition:
+        border-color 160ms ease,
+        box-shadow 160ms ease,
+        background-color 160ms ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+}
+
+/* Buttons */
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* POS Workspace */
+body:has(> header + div aside) {
+    background-color: var(--app-canvas);
+}
+
+body:has(> header + div) > header {
+    box-shadow:
+        0 1px 0 rgba(20, 70, 67, 0.04),
+        0 6px 24px rgba(20, 70, 67, 0.035);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c5d7d4;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #8eaaa5;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
